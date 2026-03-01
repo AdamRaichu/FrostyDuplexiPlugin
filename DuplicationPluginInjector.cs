@@ -89,7 +89,10 @@ namespace DuplicationPluginInjectorPlugin
                                 }
                                 else
                                 {
-                                    App.Logger.LogWarning($"Duplication extension for '{newExtension.AssetType}' already exists. Skipping {type.Name}.");
+                                    extensionsDict.Remove(newExtension.AssetType);
+                                    extensionsDict.Add(newExtension.AssetType, newExtension);
+                                    App.Logger.Log($"Overrode existing duplication extension for '{newExtension.AssetType}' ({type.Name})");
+                                    count++;
                                 }
                             }
                             else
@@ -132,4 +135,17 @@ namespace DuplicationPluginInjectorPlugin
             return refEntry;
         }
     } */
+    /*
+    [RegisterDuplicationExtension]
+    public class FakeMeshDuplicationExtension : DuplicateAssetExtension
+    {
+        public override string AssetType => "MeshAsset";
+
+        public override EbxAssetEntry DuplicateAsset(EbxAssetEntry entry, string newName, bool createNew, Type newType)
+        {
+            App.Logger.Log("Hah! You don't get mesh duping.");
+            return base.DuplicateAsset(entry, newName, createNew, newType);
+        }
+    }
+    */
 }

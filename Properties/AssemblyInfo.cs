@@ -22,5 +22,5 @@ using DuplicationPluginInjectorPlugin;
 
 [assembly: PluginDisplayName("DuplExI [Library]")]
 [assembly: PluginAuthor("AdamRaichu")]
-[assembly: PluginVersion("1.0.0")]
-[assembly: RegisterStartupAction(typeof(DuplicationPluginInjectorPlugin.DuplicationPluginInjector))]
+[assembly: PluginVersion("1.1.0")]
+[assembly: RegisterStartupAction(typeof(DuplicationPluginInjector))]
